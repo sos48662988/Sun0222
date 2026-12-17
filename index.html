@@ -34,7 +34,137 @@ html,body{height:100%;overflow:hidden}
 .butler-panel{height:100vh;min-height:0;position:sticky;top:0;background-repeat:no-repeat;background-position:center center;background-size:contain}
 .layout>main{height:100vh;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-gutter:stable}
 @media(max-width:700px){.layout{height:100vh;min-height:0}.butler-panel{height:100vh;min-height:0}.layout>main{height:100vh;overflow-y:auto}}
-</style></head><body><div class="layout"><aside class="butler-panel" aria-label="蛙蛙執事與打卡提醒"></aside><main>
+</style>
+<style id="responsive-portrait-landscape">
+/* 通用：避免欄位最小寬度造成手機橫向溢出 */
+.layout {
+  grid-template-columns: minmax(180px, 31%) minmax(0, 69%);
+  width: 100%;
+}
+.layout > main,
+.layout > aside,
+.cols,
+section,
+.row {
+  min-width: 0;
+}
+textarea,
+.output {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+/* 手機直向：執事圖片移到最上方，內容改成單欄往下完整瀏覽 */
+@media screen and (max-width: 700px) and (orientation: portrait) {
+  html, body {
+    height: auto !important;
+    min-height: 100%;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+  }
+  body {
+    width: 100%;
+    padding: 0 !important;
+    font-size: 14px;
+  }
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    min-height: 100svh !important;
+    overflow: visible !important;
+    border-radius: 0;
+  }
+  .butler-panel {
+    grid-row: 1;
+    width: 100%;
+    height: min(46svh, 340px) !important;
+    min-height: 210px !important;
+    position: relative !important;
+    top: auto !important;
+    border-right: 0;
+    border-bottom: 1px solid #b88c43;
+    background-position: center center;
+    background-size: contain !important;
+    background-repeat: no-repeat;
+  }
+  .layout > main {
+    grid-row: 2;
+    width: 100%;
+    min-width: 0;
+    height: auto !important;
+    min-height: 0;
+    overflow: visible !important;
+    padding: 14px !important;
+  }
+  main h1 {
+    font-size: 1.45rem;
+    line-height: 1.3;
+  }
+  section {
+    width: 100%;
+    margin: 12px 0;
+    padding: 13px;
+  }
+  .cols {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 10px;
+  }
+  .row {
+    gap: 6px;
+  }
+  button, select {
+    max-width: 100%;
+    margin: 3px 3px 3px 0;
+  }
+  textarea {
+    min-height: 125px;
+    font-size: 14px;
+  }
+}
+
+/* 手機橫向：維持電腦版左右配置，左圖、右側工具內容 */
+@media screen and (max-width: 900px) and (orientation: landscape) {
+  html, body {
+    height: 100% !important;
+    overflow: hidden !important;
+  }
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(170px, 31%) minmax(0, 69%) !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: 100svh !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+    border-radius: 0;
+  }
+  .butler-panel {
+    height: 100svh !important;
+    min-height: 0 !important;
+    position: sticky !important;
+    top: 0;
+    background-position: center center;
+    background-size: contain !important;
+  }
+  .layout > main {
+    width: 100%;
+    min-width: 0;
+    height: 100svh !important;
+    min-height: 0 !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    padding: 14px !important;
+  }
+  .cols {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+</style>
+
+</head><body><div class="layout"><aside class="butler-panel" aria-label="蛙蛙執事與打卡提醒"></aside><main>
 <h1>🐸 老孫蛙直播工具箱</h1><div class="sub">本機使用・貼上紀錄即可整理，資料不會上傳。</div>
 
 <section><h2>① 麥序（獨立區）</h2>
